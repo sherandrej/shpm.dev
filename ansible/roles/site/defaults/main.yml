@@ -1,0 +1,11 @@
+---
+site_domain: shpm.dev
+site_aliases: [www.shpm.dev]
+site_dir: /opt/shpm-dev
+# Required: the published image pinned by digest.
+site_image: ""
+
+# The Immich stack owns ports 80 and 443. This role adds one file to its Nginx
+# configuration directory and joins its network; it changes nothing else there.
+site_proxy_dir: /opt/immich
+site_proxy_network: immich_default

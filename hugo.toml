@@ -1,0 +1,12 @@
+baseURL = "https://shpm.dev/"
+languageCode = "en"
+title = "Andrei Sharstniou, Senior DevOps Engineer"
+disableKinds = ["taxonomy", "term", "RSS", "section"]
+enableRobotsTXT = true
+
+[params]
+description = "Senior DevOps Engineer. Builds infrastructure from scratch and moves running systems between platforms, accounts and hosts."
+email = "devops@shpm.dev"
+linkedin = "https://www.linkedin.com/in/andrei-sharstniou-107521167/"
+github = "https://github.com/sherandrej"
+cv = "/andrei-sharstniou-cv.pdf"

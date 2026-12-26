@@ -1,0 +1,47 @@
+{% set names = ([site_domain] + site_aliases) | join(' ') %}
+{% set tls = site_certificate.stat.exists %}
+{{ ansible_managed | comment }}
+# The upstream is resolved per request, so Nginx, and Immich with it, keeps
+# working while this site is down. The resolver is set in immich.conf.
+server {
+    listen 80;
+    listen [::]:80;
+    server_name {{ names }};
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        default_type "text/plain";
+    }
+
+    location / {
+{% if tls %}
+        return 301 https://{{ site_domain }}$request_uri;
+{% else %}
+        set $site_upstream http://shpm_dev:8080;
+        proxy_pass $site_upstream;
+{% endif %}
+    }
+}
+{% if tls %}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    server_name {{ names }};
+
+    ssl_certificate     /etc/letsencrypt/live/{{ site_domain }}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/{{ site_domain }}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    if ($host != {{ site_domain }}) {
+        return 301 https://{{ site_domain }}$request_uri;
+    }
+
+    location / {
+        set $site_upstream http://shpm_dev:8080;
+        proxy_pass $site_upstream;
+    }
+}
+{% endif %}

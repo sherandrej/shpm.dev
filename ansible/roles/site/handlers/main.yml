@@ -1,0 +1,4 @@
+---
+- name: Reload Nginx
+  ansible.builtin.command: docker exec immich_nginx nginx -s reload
+  changed_when: true

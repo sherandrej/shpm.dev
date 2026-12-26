@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{{ site.BaseURL }}">
+  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:url" content="{{ site.BaseURL }}">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+{{ $cv := site.Data.cv }}
+<header>
+  <h1>Andrei Sharstniou</h1>
+  <p class="role">Senior DevOps Engineer</p>
+  <p class="summary">{{ $cv.summary }}</p>
+  <p class="links">
+    <a class="primary" href="{{ site.Params.cv }}">Download CV (PDF)</a>
+    <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+    <a href="{{ site.Params.linkedin }}">LinkedIn</a>
+    <a href="{{ site.Params.github }}">GitHub</a>
+  </p>
+</header>
+<main>
+  <section aria-labelledby="moves">
+    <h2 id="moves">Systems I have moved</h2>
+    <ul class="moves">
+      {{ range $cv.moves }}
+      <li>
+        <div>
+          <h3>{{ .what }}</h3>
+          <p class="route">{{ .from }}<span aria-hidden="true"> → </span><span class="sr"> to </span>{{ .to }}</p>
+        </div>
+        <p class="result"><strong>{{ .result }}</strong> {{ .note }}</p>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    {{ range $cv.experience }}
+    <article>
+      <div class="job">
+        <h3>{{ .company }}</h3>
+        <p>{{ .role }}</p>
+        <p>{{ .period }}</p>
+      </div>
+      <div>
+        {{ range .projects }}
+        <h4>{{ .title }}</h4>
+        <ul>{{ range .points }}<li>{{ . }}</li>{{ end }}</ul>
+        {{ end }}
+      </div>
+    </article>
+    {{ end }}
+    <p class="earlier">{{ $cv.earlier }}</p>
+  </section>
+
+  <section aria-labelledby="stack">
+    <h2 id="stack">Stack</h2>
+    <dl>{{ range $cv.stack }}<div><dt>{{ .name }}</dt><dd>{{ .items }}</dd></div>{{ end }}</dl>
+  </section>
+
+  <section aria-labelledby="lab">
+    <h2 id="lab">Home lab and own projects</h2>
+    <dl>{{ range $cv.lab }}<div><dt>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}</dt><dd>{{ .text }}</dd></div>{{ end }}</dl>
+  </section>
+
+  <section aria-labelledby="more">
+    <h2 id="more">Education and languages</h2>
+    <dl>
+      <div><dt>Education</dt><dd>Yanka Kupala State University of Grodno, 2002 to 2007</dd></div>
+      <div><dt>Languages</dt><dd>Russian, English (B2)</dd></div>
+    </dl>
+  </section>
+</main>
+<footer><p>Write to me at <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.</p></footer>
+</body>
+</html>

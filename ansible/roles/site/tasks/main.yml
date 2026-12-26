@@ -1,0 +1,73 @@
+---
+- name: Check that the image is pinned
+  ansible.builtin.assert:
+    that: "'@sha256:' in site_image"
+    fail_msg: "Pass the image by digest: -e site_image=ghcr.io/sherandrej/shpm.dev@sha256:..."
+
+- name: Look for the certificate
+  ansible.builtin.stat:
+    path: "{{ site_proxy_dir }}/certbot/conf/live/{{ site_domain }}/fullchain.pem"
+    follow: true
+  register: site_certificate
+
+- name: Create the site directory
+  ansible.builtin.file:
+    path: "{{ site_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Write the compose file
+  ansible.builtin.template:
+    src: compose.yaml.j2
+    dest: "{{ site_dir }}/compose.yaml"
+    mode: "0644"
+
+- name: Start the site
+  community.docker.docker_compose_v2:
+    project_src: "{{ site_dir }}"
+    wait: true
+
+- name: Look for a virtual host from an earlier run
+  ansible.builtin.stat:
+    path: "{{ site_proxy_dir }}/nginx/{{ site_domain }}.conf"
+  register: site_previous_vhost
+
+- name: Install the proxy configuration, keeping it only if Nginx accepts it
+  block:
+    - name: Write the virtual host
+      ansible.builtin.template:
+        src: vhost.conf.j2
+        dest: "{{ site_proxy_dir }}/nginx/{{ site_domain }}.conf"
+        mode: "0644"
+        backup: true
+      register: site_vhost
+      notify: Reload Nginx
+
+    - name: Test the Nginx configuration
+      ansible.builtin.command: docker exec immich_nginx nginx -t
+      changed_when: false
+  rescue:
+    - name: Remove the virtual host if it is new
+      ansible.builtin.file:
+        path: "{{ site_proxy_dir }}/nginx/{{ site_domain }}.conf"
+        state: absent
+      when: not site_previous_vhost.stat.exists
+
+    - name: Restore the previous virtual host
+      ansible.builtin.copy:
+        src: "{{ site_vhost.backup_file }}"
+        dest: "{{ site_proxy_dir }}/nginx/{{ site_domain }}.conf"
+        remote_src: true
+        mode: "0644"
+      when: site_vhost.backup_file is defined
+
+    - name: Stop here
+      ansible.builtin.fail:
+        msg: Nginx rejected the configuration. Any change made by this role was rolled back and Nginx was not reloaded.
+
+- name: Explain how to issue the certificate
+  ansible.builtin.debug:
+    msg: >-
+      The site answers over HTTP only until a certificate exists. Issue it as
+      described in the README, then run this playbook again.
+  when: not site_certificate.stat.exists

@@ -1,0 +1,108 @@
+summary: >-
+  I build infrastructure from scratch and move running systems between
+  platforms, accounts and hosts. Everything is described in code: Terraform,
+  Ansible, Docker, GitLab CI. My fintech background is bank IT systems and
+  infrastructure for a financial ledger.
+
+moves:
+  - what: Production accounting database
+    from: legacy AWS account
+    to: production AWS account
+    result: 5.5 min
+    note: write pause, data verified by hash
+  - what: Production Node.js services
+    from: Amazon ECS
+    to: Amazon EKS
+    result: 1 day
+    note: cutover, no platform-caused P1 in the first 8 days
+  - what: Clinical trials platform database
+    from: PostgreSQL 12
+    to: PostgreSQL 18 in Docker
+    result: 6 versions
+    note: in one step, with a runbook and a rollback path
+  - what: Clinical trials platform
+    from: old domain
+    to: new domain
+    result: 9 hostnames
+    note: certificates, sign-in, Kafka and monitoring included
+
+stack:
+  - name: Infrastructure as code
+    items: Terraform, Ansible, Bicep, Helm
+  - name: Delivery
+    items: GitLab CI, GitHub Actions, Argo CD, Azure DevOps, Jenkins, TeamCity
+  - name: AWS
+    items: VPC, EC2, ECS, EKS, RDS, ElastiCache, Amazon MQ, S3, Lambda@Edge, CloudFront, ALB, WAF, IAM
+  - name: Azure
+    items: AKS, App Services, Container Apps, Key Vault, Application Gateway
+  - name: Containers
+    items: Docker, Kubernetes, OpenShift
+  - name: Monitoring
+    items: Prometheus, Alertmanager, Grafana, Loki, Alloy, ELK, Zabbix, Sentry
+  - name: Data
+    items: PostgreSQL, MySQL, MongoDB, Redis, RabbitMQ, Kafka
+  - name: System and scripting
+    items: Linux, Nginx, systemd, Bash, Python
+
+experience:
+  - company: Twelvedevs
+    period: 2025 to present
+    role: Senior DevOps Engineer
+    projects:
+      - title: AWS platform for a logistics product
+        points:
+          - Built a staging environment from scratch in a dedicated AWS account with Terraform, with remote state and plan-before-apply in CI.
+          - Migrated production Node.js services from ECS to EKS. Rolling production back takes about 1.5 minutes.
+          - Cut edge proxy p99 latency from 7.4 s to 0.4 s.
+          - Built monitoring with Prometheus, Loki, Grafana and Alloy, with alerting to Slack.
+          - Replaced long-lived AWS keys in CI with OIDC roles scoped per environment.
+      - title: Financial ledger infrastructure
+        points:
+          - Provisioned staging and production servers with Terraform.
+          - Extended the GitLab CI pipeline for production and set up alarms on the event queue.
+  - company: Clinical-EDC
+    period: "2026"
+    role: Senior DevOps Engineer
+    projects:
+      - title: Servers for a clinical trials platform
+        points:
+          - Described the core services as Ansible roles for Nginx with TLS, PostgreSQL, Kafka and the Java applications.
+          - Migrated PostgreSQL from version 12 to 18 and moved the platform to a new domain.
+          - Maintained monitoring of hosts, containers, PostgreSQL, HTTP endpoints and certificate expiry.
+  - company: Syberry
+    period: 2024 to July 2025
+    role: DevOps Engineer
+    projects:
+      - title: Azure platform for employment screening
+        points:
+          - Maintained Azure DevOps pipelines with self-hosted agents and zero-downtime blue-green releases.
+          - Managed infrastructure with Bicep, secured with Key Vault, Private Endpoints and Application Gateway WAF.
+      - title: Containerized services on AKS for e-commerce
+        points:
+          - Wrote reusable Terraform modules, delivered with plan on pull request, approvals and scheduled drift detection.
+          - Set up workload identity for pods and pipelines, with no static secrets.
+  - company: IntexSoft
+    period: 2021 to 2024
+    role: DevOps Engineer
+    projects:
+      - title: Bank IT systems
+        points:
+          - Built CI/CD pipelines and configured database, Kafka and IBM MQ integrations on OpenShift.
+          - Configured the Istio service mesh and managed the certificate lifecycle.
+      - title: Customer application migration to AWS
+        points:
+          - Built the AWS infrastructure and migrated applications and databases.
+
+earlier: Earlier, from 2007 to 2021, I worked as a system administrator, a database administrator and head of an IT operations unit.
+
+lab:
+  - name: This site
+    text: A static Hugo page in a container with no open ports, behind Nginx on my own server. Deployed with Ansible.
+  - name: Photos
+    text: Self-hosted Immich on the same server, with its own Ansible role.
+  - name: VPN
+    text: A WireGuard server, configured with Ansible, with split tunnelling on the client.
+  - name: groundwork
+    text: A small platform built from nothing with OpenTofu, Ansible and Docker, with a demo payment service and tested alerts on its failure ratio.
+    # Set once the repository is public:
+    # url: https://github.com/sherandrej/groundwork

@@ -1,0 +1,6 @@
+---
+- name: Serve shpm.dev behind the Immich Nginx
+  hosts: all
+  become: true
+  roles:
+    - site
