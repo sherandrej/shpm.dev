@@ -104,5 +104,4 @@ lab:
     text: A WireGuard server, configured with Ansible, with split tunnelling on the client.
   - name: groundwork
     text: A small platform built from nothing with OpenTofu, Ansible and Docker, with a demo payment service and tested alerts on its failure ratio.
-    # Set once the repository is public:
-    # url: https://github.com/sherandrej/groundwork
+    url: https://github.com/sherandrej/groundwork
