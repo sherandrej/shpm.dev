@@ -35,12 +35,13 @@ section { margin-top: clamp(3.5rem, 8vw, 5.5rem); }
 .summary { font-size: 1.2rem; max-width: 40rem; margin-top: 1.5rem; }
 .links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2rem; }
 .primary { background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; padding: .6rem 1.1rem; border-radius: 6px; }
-.moves { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
-.moves li { display: grid; grid-template-columns: 1fr 19rem; gap: .5rem 2rem; align-items: center; padding: 1.25rem 0; border-top: 1px solid var(--line); }
-.route, .result, .job p, .earlier { color: var(--soft); }
-.route span[aria-hidden] { color: var(--accent); font-weight: 700; }
-.result { line-height: 1.4; }
-.result strong { display: block; color: var(--ink); font-size: 2rem; font-weight: 700; font-stretch: 90%; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.system { border-top: 1px solid var(--line); padding: 1.75rem 0 2.5rem; }
+.system h3 { font-size: 1.35rem; }
+.intro { max-width: 42rem; margin: .9rem 0 .6rem; }
+.results { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1.25rem 2rem; margin-top: 1.25rem; }
+.where, .job p, .earlier { color: var(--soft); }
+.results li { color: var(--soft); line-height: 1.4; max-width: 17rem; }
+.results strong { display: block; color: var(--ink); font-size: 2rem; font-weight: 700; font-stretch: 90%; line-height: 1.15; font-variant-numeric: tabular-nums; }
 article { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem 2rem; }
 article + article { margin-top: 3rem; }
 article ul { padding-left: 1.1rem; margin: .5rem 0 1.5rem; max-width: 42rem; }
@@ -54,7 +55,7 @@ dd { max-width: 42rem; }
 footer { margin-top: 5rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 44rem) {
-  .moves li, article, dl div { grid-template-columns: 1fr; }
+  article, dl div { grid-template-columns: 1fr; }
   article + article { margin-top: 2.25rem; }
 }
 @media print { .links, footer { display: none; } }

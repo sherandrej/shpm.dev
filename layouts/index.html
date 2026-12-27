@@ -30,19 +30,17 @@
   </p>
 </header>
 <main>
-  <section aria-labelledby="moves">
-    <h2 id="moves">Systems I have moved</h2>
-    <ul class="moves">
-      {{ range $cv.moves }}
-      <li>
-        <div>
-          <h3>{{ .what }}</h3>
-          <p class="route">{{ .from }}<span aria-hidden="true"> → </span><span class="sr"> to </span>{{ .to }}</p>
-        </div>
-        <p class="result"><strong>{{ .result }}</strong> {{ .note }}</p>
-      </li>
-      {{ end }}
-    </ul>
+  <section aria-labelledby="systems">
+    <h2 id="systems">Systems I have built</h2>
+    {{ range $cv.systems }}
+    <div class="system">
+      <h3>{{ .title }}</h3>
+      <p class="where">{{ .company }}, {{ .period }}</p>
+      <p class="intro">{{ .intro }}</p>
+      <dl>{{ range .decisions }}<div><dt>{{ .name }}</dt><dd>{{ .text }}</dd></div>{{ end }}</dl>
+      <ul class="results">{{ range .results }}<li><strong>{{ .value }}</strong> {{ .note }}</li>{{ end }}</ul>
+    </div>
+    {{ end }}
   </section>
 
   <section aria-labelledby="experience">

@@ -1,30 +1,74 @@
 summary: >-
-  I build infrastructure from scratch and move running systems between
-  platforms, accounts and hosts. Everything is described in code: Terraform,
-  Ansible, Docker, GitLab CI. My fintech background is bank IT systems and
-  infrastructure for a financial ledger.
+  I design and build platforms, from the account structure to the release
+  process, and move running systems onto them. Everything is described in code:
+  Terraform, Ansible, Docker, GitLab CI. My fintech background is bank IT
+  systems and infrastructure for a financial ledger.
 
-moves:
-  - what: Production accounting database
-    from: legacy AWS account
-    to: production AWS account
-    result: 5.5 min
-    note: write pause, data verified by hash
-  - what: Production Node.js services
-    from: Amazon ECS
-    to: Amazon EKS
-    result: 1 day
-    note: cutover, no platform-caused P1 in the first 8 days
-  - what: Clinical trials platform database
-    from: PostgreSQL 12
-    to: PostgreSQL 18 in Docker
-    result: 6 versions
-    note: in one step, with a runbook and a rollback path
-  - what: Clinical trials platform
-    from: old domain
-    to: new domain
-    result: 9 hostnames
-    note: certificates, sign-in, Kafka and monitoring included
+systems:
+  - title: AWS platform for a logistics product
+    company: Twelvedevs
+    period: 2025 to present
+    intro: >-
+      Production ran on ECS. I designed and built its replacement on EKS, from
+      the account structure to the release process.
+    decisions:
+      - name: Isolation
+        text: Separate accounts for production, staging, security and shared services, with guardrails set for the whole organization.
+      - name: Releases
+        text: Production runs exactly the image that was tested on staging, pinned by digest and delivered by Argo CD in 5 to 10 minutes.
+      - name: Two countries
+        text: Each has its own namespace and permissions, so a mistake in one does not reach the other.
+      - name: Operations
+        text: Metrics, logs and alerts as code, a web application firewall, locked backups and runbooks.
+    results:
+      - value: 1 day
+        note: to cut over 17 service deployments, with no rollback
+      - value: 1.5 min
+        note: to roll production back
+      - value: 5.5 min
+        note: write pause while moving the production database
+      - value: 0.4 s
+        note: edge proxy p99, down from 7.4 s
+  - title: Azure platform for employment screening
+    company: Syberry
+    period: 2024 to July 2025
+    intro: >-
+      Ten services on App Services and Static Web Apps, with Camunda running on
+      AKS, for one product team.
+    decisions:
+      - name: Infrastructure
+        text: Reusable Bicep modules for four environments, from development to production.
+      - name: Releases
+        text: Azure DevOps pipelines on self-hosted agents that build only what changed, with blue-green swaps through deployment slots.
+      - name: Access
+        text: Managed identities instead of stored credentials, private endpoints, and a web application firewall in front.
+      - name: Feedback
+        text: DORA metrics for delivery, alert rules and dashboards kept in code.
+    results:
+      - value: 370 changes
+        note: a month merged through the pipelines, on average over nine months
+      - value: 10 services
+        note: in 4 environments
+      - value: No downtime
+        note: during production releases
+  - title: Clinical trials platform
+    company: Clinical-EDC
+    period: "2026"
+    intro: >-
+      A platform on its own servers, with no managed cloud services to lean on.
+      I described its core in Ansible and built its monitoring.
+    decisions:
+      - name: As code
+        text: Roles for Nginx with TLS, PostgreSQL, Kafka and the Java services.
+      - name: Monitoring
+        text: Prometheus and Grafana for hosts, containers, PostgreSQL, HTTP endpoints and certificate expiry.
+      - name: Safe changes
+        text: A runbook with checks and a rollback path for every risky step.
+    results:
+      - value: 6 versions
+        note: PostgreSQL 12 to 18 in one step
+      - value: 9 hostnames
+        note: moved to a new domain with sign-in and Kafka
 
 stack:
   - name: Infrastructure as code
@@ -42,7 +86,7 @@ stack:
   - name: Data
     items: PostgreSQL, MySQL, MongoDB, Redis, RabbitMQ, Kafka
   - name: System and scripting
-    items: Linux, Nginx, systemd, Bash, Python
+    items: Linux, Nginx, systemd, Windows Server, IIS, Bash, Python, PowerShell
 
 experience:
   - company: Twelvedevs
@@ -51,11 +95,10 @@ experience:
     projects:
       - title: AWS platform for a logistics product
         points:
-          - Built a staging environment from scratch in a dedicated AWS account with Terraform, with remote state and plan-before-apply in CI.
-          - Migrated production Node.js services from ECS to EKS. Rolling production back takes about 1.5 minutes.
-          - Cut edge proxy p99 latency from 7.4 s to 0.4 s.
-          - Built monitoring with Prometheus, Loki, Grafana and Alloy, with alerting to Slack.
+          - Containerized a PHP monolith and its background workers and moved them to EKS on dev and staging.
+          - Resolved connection exhaustion and out-of-memory incidents in high-load MySQL, RabbitMQ and real-time chat.
           - Replaced long-lived AWS keys in CI with OIDC roles scoped per environment.
+          - Reduced AWS cost with Savings Plans and Reserved Instances.
       - title: Financial ledger infrastructure
         points:
           - Provisioned staging and production servers with Terraform.
@@ -64,23 +107,22 @@ experience:
     period: "2026"
     role: Senior DevOps Engineer
     projects:
-      - title: Servers for a clinical trials platform
+      - title: Clinical trials platform
         points:
-          - Described the core services as Ansible roles for Nginx with TLS, PostgreSQL, Kafka and the Java applications.
-          - Migrated PostgreSQL from version 12 to 18 and moved the platform to a new domain.
-          - Maintained monitoring of hosts, containers, PostgreSQL, HTTP endpoints and certificate expiry.
+          - Moved PostgreSQL into Docker during the upgrade, with scripts for dump, restore and rollback.
+          - Automated certificate issuance for all public hostnames.
   - company: Syberry
     period: 2024 to July 2025
     role: DevOps Engineer
     projects:
       - title: Azure platform for employment screening
         points:
-          - Maintained Azure DevOps pipelines with self-hosted agents and zero-downtime blue-green releases.
-          - Managed infrastructure with Bicep, secured with Key Vault, Private Endpoints and Application Gateway WAF.
-      - title: Containerized services on AKS for e-commerce
+          - Integrated Azure SQL, Redis, Service Bus and Application Insights with the services.
+          - Added dependency vulnerability scanning to the pipelines.
+      - title: Automation of a legacy platform
         points:
-          - Wrote reusable Terraform modules, delivered with plan on pull request, approvals and scheduled drift detection.
-          - Set up workload identity for pods and pipelines, with no static secrets.
+          - Built CI/CD for ColdFusion, ASP and Visual Basic 6 applications on Windows Server and IIS, with PowerShell.
+          - Put MS SQL schema changes under version control with Flyway.
   - company: IntexSoft
     period: 2021 to 2024
     role: DevOps Engineer

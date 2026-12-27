@@ -5,7 +5,7 @@ disableKinds = ["taxonomy", "term", "RSS", "section"]
 enableRobotsTXT = true
 
 [params]
-description = "Senior DevOps Engineer. Builds infrastructure from scratch and moves running systems between platforms, accounts and hosts."
+description = "Senior DevOps Engineer. Designs and builds cloud platforms, from the account structure to the release process, and moves running systems onto them."
 email = "devops@shpm.dev"
 linkedin = "https://www.linkedin.com/in/andrei-sharstniou-107521167/"
 github = "https://github.com/sherandrej"
